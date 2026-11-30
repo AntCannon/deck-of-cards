@@ -4,8 +4,11 @@ fun main() {
     val initialDeck = initialDeckContainer.cards
     message("Decks created")
 
-    message("shift top to bottom")
-    viewCard(initialDeck.first())
-    initialDeckContainer.shiftTopCardToBottom()
-    viewCard(initialDeck.last())
+    val expectedCombinations = Suit.entries.flatMap { suit ->
+        Rank.standardRanks.map { rank -> rank to suit }
+    }
+
+    val decks = createDecks(DeckOptions(numberOfDecks
+    = 5))
+
 }
