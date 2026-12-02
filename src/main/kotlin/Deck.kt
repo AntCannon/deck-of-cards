@@ -19,7 +19,7 @@ class Deck(
 
 
 //    actions
-    override fun addCard(card: Card) {
+    override fun addCard(card: Card ) {
         cards.add(card)
     }
 

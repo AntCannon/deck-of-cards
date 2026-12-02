@@ -1,3 +1,11 @@
+fun viewManager(
+    manager: Manager
+) {
+    manager.containerMap.forEach { (id, container) ->
+        println("${container.containerName}, ${container.containerType}, ${id} ")
+    }
+}
+
 fun viewDecks(
     decks: List<Deck>,
     viewOptions: ViewOptions = ViewOptions()

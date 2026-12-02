@@ -1,16 +1,22 @@
-fun moveCard(
-    sourceCardContainer: CardContainer,
-    targetCardContainer: CardContainer,
-): Unit {
-    require (sourceCardContainer.cards.isNotEmpty()) {
-        "Container must have at least one card."
+import java.util.UUID
+
+class Manager(
+    val managerId: String = UUID.randomUUID().toString(),
+) {
+//    contents
+    val containerMap: Map<String, CardContainer>
+        field: MutableMap<String, CardContainer> = mutableMapOf()
+
+//    actions
+    fun registerContainer(cardContainer: CardContainer) {
+        if (containerMap.containsKey(cardContainer.containerId)) {
+            throw IllegalArgumentException("Duplicate cardContainer ID ${cardContainer.containerId}")
+        }
+
+        containerMap[cardContainer.containerId] = cardContainer
     }
 
-    require (targetCardContainer.containerId != sourceCardContainer.containerId) {
-        "Source and Target Containers must be different. " +
-                "Use CardContainer operations instead."
-    }
+    fun getContainers(): List<CardContainer> = containerMap.values.toList()
 
-    val drawnCard: Card = sourceCardContainer.drawCard()
-    targetCardContainer.addCard(drawnCard)
+    fun getContainer(id: String): CardContainer? = containerMap[id]
 }

@@ -1,6 +1,11 @@
 fun createDecks(
-    deckOptions: DeckOptions = DeckOptions()
+    deckOptions: DeckOptions = DeckOptions(),
+    gameManager: Manager
 ): List<Deck> {
+
+    require(gameManager.managerId.isNotEmpty()) {
+        "Game manager must be valid"
+    }
 
     require(deckOptions.numberOfDecks > 0) {
         "numberOfDecks must be greater than zero"
@@ -11,6 +16,8 @@ fun createDecks(
     var decksToCreate = deckOptions.numberOfDecks
     while (decksToCreate > 0) {
         val deck = Deck(containerName = "Deck ${decks.size + 1}")
+        gameManager.registerContainer(deck)
+
         for (suit in Suit.entries) {
 
             for (rank in Rank.standardRanks) {
